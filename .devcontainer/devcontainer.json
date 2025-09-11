@@ -1,9 +1,9 @@
 {
-  "name": "Spring Boot DevContainer",
+  "name": "Spring Boot DevContainer (Gradle)",
   "image": "mcr.microsoft.com/devcontainers/java:17", 
   "features": {
-    "ghcr.io/devcontainers/features/maven:1": {
-      "version": "3.9.9"
+    "ghcr.io/devcontainers/features/gradle:1": {
+      "version": "8.10.2"
     },
     "ghcr.io/devcontainers/features/git:1": {},
     "ghcr.io/devcontainers/features/node:1": {

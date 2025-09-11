@@ -1,16 +1,15 @@
 #!/usr/bin/env bash
 set -e
 
-echo "🚀 Setting up Spring Boot Dev Environment..."
+echo "🚀 Setting up Spring Boot Dev Environment (Gradle)..."
 
-# Ensure dependencies are installed
-mvn -v || echo "⚠️ Maven not found"
-java -version || echo "⚠️ Java not found"
+# Ensure Gradle is available
+gradle -v || echo "⚠️ Gradle not found"
 
-# Download dependencies to speed up first build
-./mvnw dependency:go-offline || mvn dependency:go-offline
+# Download dependencies to warm up Gradle cache
+./gradlew --no-daemon build -x test || true
 
-# Optional: run initial tests to confirm setup
-./mvnw test || true
+# Optional: run tests to confirm setup
+./gradlew --no-daemon test || true
 
-echo "✅ Spring Boot DevContainer setup complete!"
+echo "✅ Spring Boot Gradle DevContainer setup complete!"
