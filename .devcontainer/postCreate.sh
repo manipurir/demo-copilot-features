@@ -1,15 +1,19 @@
 #!/usr/bin/env bash
 set -e
 
-echo "🚀 Setting up Spring Boot Dev Environment (Gradle)..."
+echo "🚀 Setting up Spring Boot Dev Environment (Gradle wrapper)..."
 
-# Ensure Gradle is available
-gradle -v || echo "⚠️ Gradle not found"
+# Ensure Java is present
+java -version
 
-# Download dependencies to warm up Gradle cache
-./gradlew --no-daemon build -x test || true
+# Ensure wrapper is executable
+if [ -f "./gradlew" ]; then
+  chmod +x ./gradlew
+  echo "Using project Gradle wrapper to warm up dependencies..."
+  # Warm the cache; skip tests to save time
+  ./gradlew --no-daemon build -x test || true
+else
+  echo "⚠️ gradlew not found. If you want a global Gradle, enable SDKMAN or install Gradle."
+fi
 
-# Optional: run tests to confirm setup
-./gradlew --no-daemon test || true
-
-echo "✅ Spring Boot Gradle DevContainer setup complete!"
+echo "✅ DevContainer setup complete!"
