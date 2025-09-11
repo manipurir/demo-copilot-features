@@ -1,0 +1,9 @@
+package com.example.employee.controller;
+
+class UserProfile implements Serializable {
+    private String name;
+    private String bio;
+    private Map<String, Object> metadata;
+    
+    // Getters and setters omitted for brevity
+}
